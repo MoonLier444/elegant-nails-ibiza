@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elegant Nails Ibiza — Nail Atelier en el corazón de Eivissa</title>
+<meta name="description" content="Salón de uñas premium en Ibiza. Técnica vietnamita de alta precisión: manicura de gel, rusa, dip powder, nail art a medida. Carrer del Bisbe Abad y Lasierra, 25, Eivissa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ELEGANT NAILS IBIZA — Nail Atelier
+   Dirección de arte: editorial cálido mediterráneo / atelier
+   ============================================================ */
+
+/* ---------- TOKENS ---------- */
+:root{
+  /* Color */
+  --bone:      #F4EFE9;
+  --bone-deep: #EAE1D6;
+  --ink:       #0E0E0C;
+  --ink-soft:  #3A362F;
+  --terracotta:#C06A4B;
+  --terracotta-deep:#A5563A;
+  --nude:      #E8B4A0;
+  --gel:       #D94F6A;
+  --gel-deep:  #C23C57;
+  --line:      rgba(14,14,12,.14);
+  --line-soft: rgba(14,14,12,.08);
+
+  /* Type */
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans:  "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Fluid scale */
+  --step--1: clamp(.78rem, .74rem + .18vw, .88rem);
+  --step-0:  clamp(1rem, .96rem + .2vw, 1.125rem);
+  --step-1:  clamp(1.2rem, 1.1rem + .5vw, 1.6rem);
+  --step-2:  clamp(1.6rem, 1.35rem + 1.2vw, 2.6rem);
+  --step-3:  clamp(2.4rem, 1.9rem + 2.6vw, 4.4rem);
+  --step-4:  clamp(3.2rem, 2.2rem + 5vw, 7.5rem);
+
+  /* Space */
+  --s-1: .5rem;  --s-2: 1rem;  --s-3: 1.5rem;  --s-4: 2.5rem;
+  --s-5: 4rem;   --s-6: 6rem;  --s-7: 9rem;
+  --gutter: clamp(1.25rem, 5vw, 6rem);
+  --maxw: 1320px;
+
+  /* Motion */
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --dur: .8s;
+
+  --radius: 14px;
+  --radius-lg: 28px;
+}
+
+/* ---------- RESET ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);
+  font-size:var(--step-0);
+  line-height:1.6;
+  color:var(--ink);
+  background:var(--bone);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+ul{list-style:none}
+:focus-visible{outline:2.5px solid var(--gel);outline-offset:3px;border-radius:4px}
+
+/* Grain overlay for depth */
+body::before{
+  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
+  opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+
+/* Serif titles */
+.serif{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.015em}
+.eyebrow{
+  font-family:var(--sans);font-size:var(--step--1);font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta);
+  display:inline-flex;align-items:center;gap:.7em;
+}
+.eyebrow::before{content:"";width:2.2rem;height:1px;background:var(--terracotta);opacity:.6}
+
+/* ---------- BUTTONS ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.6em;
+  font-size:var(--step--1);font-weight:500;letter-spacing:.04em;
+  padding:.95em 1.7em;border-radius:100px;
+  transition:transform .4s var(--ease),background .4s var(--ease),color .4s var(--ease),box-shadow .4s var(--ease);
+  will-change:transform;
+}
+.btn-primary{background:var(--gel);color:#fff}
+.btn-primary:hover{background:var(--gel-deep);transform:translateY(-2px);box-shadow:0 12px 30px -12px rgba(217,79,106,.6)}
+.btn-ghost{border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);background:var(--ink);color:var(--bone);transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:var(--bone)}
+.btn-dark:hover{background:var(--terracotta-deep);transform:translateY(-2px)}
+.btn .arrow{transition:transform .4s var(--ease)}
+.btn:hover .arrow{transform:translateX(4px)}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{
+  position:sticky;top:0;z-index:100;
+  transition:background .4s var(--ease),box-shadow .4s var(--ease),padding .4s var(--ease);
+  padding-block:clamp(1rem,2vw,1.6rem);
+}
+.nav.scrolled{
+  background:rgba(244,239,233,.82);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 var(--line-soft);
+  padding-block:.8rem;
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3)}
+.wordmark{font-family:var(--serif);font-size:1.5rem;font-weight:500;letter-spacing:-.02em;line-height:1}
+.wordmark small{display:block;font-family:var(--sans);font-size:.5rem;font-weight:500;letter-spacing:.4em;text-transform:uppercase;color:var(--terracotta);margin-top:.25em}
+.nav-links{display:flex;align-items:center;gap:clamp(1.2rem,2.5vw,2.4rem)}
+.nav-links a{font-size:var(--step--1);font-weight:500;letter-spacing:.03em;position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--ink);transition:width .4s var(--ease)}
+.nav-links a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:var(--s-3)}
+.lang{display:flex;align-items:center;gap:.35rem;font-size:var(--step--1);font-weight:500}
+.lang button{padding:.2em .3em;color:var(--ink-soft);transition:color .3s}
+.lang button.active{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.lang span{opacity:.3}
+.nav-toggle{display:none}
+
+@media(max-width:860px){
+  .nav-links{
+    position:fixed;inset:0 0 0 auto;width:min(78vw,340px);
+    flex-direction:column;justify-content:center;align-items:flex-start;
+    gap:var(--s-4);padding:var(--gutter);
+    background:var(--bone-deep);
+    transform:translateX(100%);transition:transform .5s var(--ease);z-index:120;
+  }
+  .nav-links a{font-family:var(--serif);font-size:var(--step-2)}
+  .nav-links.open{transform:translateX(0)}
+  .nav-toggle{display:flex;flex-direction:column;gap:5px;z-index:130;padding:.4rem}
+  .nav-toggle span{display:block;width:26px;height:2px;background:var(--ink);transition:transform .4s var(--ease),opacity .3s}
+  .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-toggle.open span:nth-child(2){opacity:0}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;padding-block:clamp(2.5rem,6vw,5.5rem) clamp(3rem,7vw,6rem)}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,4rem);
+  align-items:center;
+}
+.hero-copy{position:relative;z-index:3}
+.hero h1{font-size:var(--step-4);margin:.4em 0 .6em;font-weight:400}
+.hero h1 em{font-style:italic;color:var(--terracotta);font-weight:400}
+.hero .lede{max-width:44ch;color:var(--ink-soft);font-size:var(--step-1);line-height:1.45;font-weight:300}
+.hero-cta{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-4)}
+.hero-trust{
+  margin-top:var(--s-4);display:flex;align-items:center;gap:.7em;
+  font-size:var(--step--1);letter-spacing:.04em;color:var(--ink-soft);
+}
+.hero-trust .dot{width:5px;height:5px;border-radius:50%;background:var(--terracotta)}
+
+/* organic masked image, layered not boxed */
+.hero-visual{position:relative;min-height:clamp(340px,52vw,620px)}
+.hero-img-main{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,var(--nude),var(--terracotta) 130%);
+  -webkit-mask:radial-gradient(120% 100% at 60% 40%,#000 60%,transparent 100%);
+          mask:radial-gradient(120% 100% at 60% 40%,#000 60%,transparent 100%);
+  border-radius:50% 50% 46% 54% / 58% 54% 46% 42%;
+  overflow:hidden;
+}
+.hero-img-main img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;opacity:.92}
+.hero-swatch{
+  position:absolute;width:clamp(90px,13vw,150px);aspect-ratio:1;border-radius:50%;
+  background:var(--gel);z-index:4;bottom:8%;left:-6%;
+  display:grid;place-items:center;text-align:center;color:#fff;
+  font-family:var(--serif);font-style:italic;font-size:var(--step--1);line-height:1.2;
+  box-shadow:0 20px 50px -20px rgba(217,79,106,.7);
+}
+.hero-tag{
+  position:absolute;top:6%;right:-2%;z-index:4;
+  background:var(--bone);border:1px solid var(--line);
+  padding:.7em 1.1em;border-radius:100px;font-size:var(--step--1);
+  display:flex;align-items:center;gap:.5em;box-shadow:0 14px 40px -22px rgba(14,14,12,.5);
+}
+.hero-tag b{font-weight:600}
+.star{color:var(--gel)}
+
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:var(--s-5)}
+  .hero-visual{order:-1;min-height:clamp(300px,70vw,420px)}
+}
+
+/* ============================================================
+   TRUST STRIP
+   ============================================================ */
+.trust{
+  background:var(--ink);color:var(--bone);
+  padding-block:clamp(1.6rem,3vw,2.4rem);
+  overflow:hidden;
+}
+.trust-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap}
+.trust-item{display:flex;flex-direction:column;gap:.2em}
+.trust-item .big{font-family:var(--serif);font-size:var(--step-2);line-height:1;color:var(--bone)}
+.trust-item .big .star{color:var(--nude)}
+.trust-item .small{font-size:var(--step--1);letter-spacing:.06em;color:rgba(244,239,233,.6);text-transform:uppercase}
+.trust-sep{width:1px;align-self:stretch;background:rgba(244,239,233,.16)}
+@media(max-width:720px){.trust-sep{display:none}.trust-inner{gap:var(--s-3)}.trust-item{flex:1 1 40%}}
+
+/* ============================================================
+   SECTION SHELL
+   ============================================================ */
+.section{padding-block:clamp(4rem,9vw,var(--s-7))}
+.section-head{max-width:60ch}
+.section-head h2{font-size:var(--step-3);margin:.35em 0 .5em;font-weight:400}
+.section-head p{color:var(--ink-soft);font-size:var(--step-1);font-weight:300;line-height:1.5}
+
+/* ============================================================
+   SERVICES — collection, varied composition
+   ============================================================ */
+.services{position:relative}
+.svc-list{margin-top:var(--s-5);border-top:1px solid var(--line)}
+.svc{
+  display:grid;grid-template-columns:auto 1fr auto auto;
+  align-items:center;gap:clamp(1rem,3vw,3rem);
+  padding-block:clamp(1.6rem,3vw,2.4rem);
+  border-bottom:1px solid var(--line);
+  position:relative;transition:padding-left .5s var(--ease);
+}
+.svc:hover{padding-left:1.2rem}
+.svc::before{
+  content:"";position:absolute;left:0;top:0;height:100%;width:0;
+  background:linear-gradient(90deg,var(--bone-deep),transparent);
+  z-index:-1;transition:width .5s var(--ease);
+}
+.svc:hover::before{width:100%}
+.svc-num{font-family:var(--serif);font-style:italic;font-size:var(--step-1);color:var(--terracotta);width:2.5ch}
+.svc-main h3{font-family:var(--serif);font-size:var(--step-2);font-weight:400;line-height:1.05}
+.svc-main p{font-size:var(--step--1);color:var(--ink-soft);margin-top:.4em;max-width:52ch;font-weight:300}
+.svc-tags{font-size:var(--step--1);color:var(--ink-soft);letter-spacing:.03em;text-align:right;line-height:1.7;min-width:9ch}
+.svc-price{font-family:var(--serif);font-size:var(--step-1);white-space:nowrap;text-align:right}
+.svc-price small{display:block;font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terracotta)}
+@media(max-width:860px){
+  .svc{grid-template-columns:auto 1fr;gap:var(--s-2) var(--s-3);row-gap:.4rem}
+  .svc-tags{grid-column:2;text-align:left;min-width:0}
+  .svc-price{grid-column:2;text-align:left;margin-top:.3rem}
+  .svc:hover{padding-left:0}
+}
+
+/* ============================================================
+   GALLERY / LOOKBOOK — magazine mosaic
+   ============================================================ */
+.gallery{background:var(--bone-deep)}
+.mosaic{
+  margin-top:var(--s-5);
+  display:grid;grid-template-columns:repeat(12,1fr);
+  grid-auto-rows:clamp(90px,11vw,150px);gap:clamp(.6rem,1.4vw,1.1rem);
+}
+.tile{overflow:hidden;border-radius:var(--radius);position:relative;background:var(--nude)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease);will-change:transform}
+.tile:hover img{transform:scale(1.06)}
+.tile::after{
+  content:attr(data-cap);position:absolute;left:1rem;bottom:1rem;
+  color:#fff;font-family:var(--serif);font-style:italic;font-size:var(--step--1);
+  opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease);
+  text-shadow:0 2px 12px rgba(0,0,0,.5);z-index:2;
+}
+.tile::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,14,12,.5),transparent 55%);opacity:0;transition:opacity .5s;z-index:1}
+.tile:hover::after,.tile:hover::before{opacity:1;transform:translateY(0)}
+.t1{grid-column:span 5;grid-row:span 3}
+.t2{grid-column:span 4;grid-row:span 2}
+.t3{grid-column:span 3;grid-row:span 2}
+.t4{grid-column:span 4;grid-row:span 2}
+.t5{grid-column:span 3;grid-row:span 2}
+.t6{grid-column:span 5;grid-row:span 2}
+@media(max-width:860px){
+  .mosaic{grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(80px,20vw,130px)}
+  .t1{grid-column:span 6;grid-row:span 3}
+  .t2,.t3,.t4,.t5,.t6{grid-column:span 3;grid-row:span 2}
+}
+
+/* ============================================================
+   DIFFERENCE — 3 pillars, fine line icons
+   ============================================================ */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,3.5rem);margin-top:var(--s-5)}
+.pillar{position:relative;padding-top:var(--s-4)}
+.pillar .icon{width:44px;height:44px;color:var(--terracotta);margin-bottom:var(--s-3)}
+.pillar h3{font-family:var(--serif);font-size:var(--step-1);font-weight:500;margin-bottom:.5em}
+.pillar p{color:var(--ink-soft);font-weight:300;font-size:var(--step-0)}
+.pillar::before{content:"";position:absolute;top:0;left:0;width:2.5rem;height:2px;background:var(--gel)}
+@media(max-width:760px){.pillars{grid-template-columns:1fr;gap:var(--s-4)}}
+
+/* ============================================================
+   PROMO — invitation
+   ============================================================ */
+.promo{background:var(--terracotta);color:var(--bone);border-radius:var(--radius-lg);overflow:hidden;position:relative}
+.promo-inner{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.promo-card{padding:clamp(2.2rem,5vw,4rem)}
+.promo-card+.promo-card{border-left:1px solid rgba(244,239,233,.22)}
+.promo-card .eyebrow{color:var(--bone);opacity:.85}
+.promo-card .eyebrow::before{background:var(--bone)}
+.promo-card h3{font-family:var(--serif);font-size:var(--step-3);font-weight:400;margin:.4em 0 .3em;line-height:1.02}
+.promo-card h3 em{font-style:italic}
+.promo-card p{color:rgba(244,239,233,.82);font-weight:300;max-width:32ch;margin-bottom:var(--s-3)}
+.promo .btn-light{background:var(--bone);color:var(--ink)}
+.promo .btn-light:hover{background:var(--gel);color:#fff;transform:translateY(-2px)}
+@media(max-width:760px){
+  .promo-inner{grid-template-columns:1fr}
+  .promo-card+.promo-card{border-left:none;border-top:1px solid rgba(244,239,233,.22)}
+}
+
+/* ============================================================
+   REVIEWS — editorial testimonials
+   ============================================================ */
+.reviews{position:relative}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,3vw,2.5rem);margin-top:var(--s-5)}
+.review{position:relative;padding-top:var(--s-4)}
+.review .quote{font-family:var(--serif);font-size:5rem;line-height:.6;color:var(--nude);position:absolute;top:.2em;left:-.05em}
+.review blockquote{font-family:var(--serif);font-size:var(--step-1);font-style:italic;font-weight:400;line-height:1.35;position:relative;z-index:2}
+.review .by{margin-top:var(--s-3);display:flex;align-items:center;gap:.7em;font-size:var(--step--1)}
+.review .by b{font-weight:600}
+.review .by .stars{color:var(--gel);letter-spacing:.1em}
+@media(max-width:860px){.review-grid{grid-template-columns:1fr;gap:var(--s-5)}}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact{background:var(--ink);color:var(--bone)}
+.contact .eyebrow{color:var(--nude)}
+.contact .eyebrow::before{background:var(--nude)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);margin-top:var(--s-5);align-items:start}
+.contact h2{color:var(--bone)}
+.contact .section-head p{color:rgba(244,239,233,.7)}
+.info-list{margin-top:var(--s-4)}
+.info-row{display:flex;gap:var(--s-3);padding-block:var(--s-3);border-top:1px solid rgba(244,239,233,.14)}
+.info-row:last-child{border-bottom:1px solid rgba(244,239,233,.14)}
+.info-row .label{min-width:9ch;font-size:var(--step--1);letter-spacing:.12em;text-transform:uppercase;color:var(--nude);padding-top:.2em}
+.info-row .val{font-size:var(--step-0)}
+.info-row .val a{transition:color .3s}
+.info-row .val a:hover{color:var(--nude)}
+.contact-cta{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-4)}
+.wa{background:#25D366;color:#053d1c}
+.wa:hover{background:#1eb457;transform:translateY(-2px)}
+.socials{display:flex;gap:var(--s-2);margin-top:var(--s-4)}
+.socials a{width:44px;height:44px;border:1px solid rgba(244,239,233,.2);border-radius:50%;display:grid;place-items:center;transition:background .3s,color .3s,border-color .3s}
+.socials a:hover{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.socials svg{width:20px;height:20px}
+.map{border-radius:var(--radius-lg);overflow:hidden;min-height:clamp(320px,44vw,100%);border:1px solid rgba(244,239,233,.14)}
+.map iframe{width:100%;height:100%;min-height:340px;border:0;filter:grayscale(1) contrast(1.05) saturate(1.1);display:block}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{background:var(--ink);color:var(--bone);padding-block:var(--s-5) var(--s-4);border-top:1px solid rgba(244,239,233,.14)}
+.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s-4)}
+.footer .wordmark{color:var(--bone)}
+.footer-cols{display:flex;gap:clamp(2rem,6vw,5rem);flex-wrap:wrap}
+.footer-col h4{font-size:var(--step--1);letter-spacing:.14em;text-transform:uppercase;color:var(--nude);margin-bottom:var(--s-2)}
+.footer-col p,.footer-col a{color:rgba(244,239,233,.7);font-size:var(--step--1);line-height:1.9;display:block;transition:color .3s}
+.footer-col a:hover{color:var(--bone)}
+.footer-bottom{margin-top:var(--s-5);padding-top:var(--s-3);border-top:1px solid rgba(244,239,233,.14);display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s-2);font-size:var(--step--1);color:rgba(244,239,233,.5)}
+
+/* ============================================================
+   STICKY MOBILE CTA
+   ============================================================ */
+.sticky-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:90;
+  display:none;gap:.6rem;padding:.7rem var(--gutter);
+  background:rgba(244,239,233,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 -1px 0 var(--line);
+}
+.sticky-cta .btn{flex:1;justify-content:center}
+@media(max-width:720px){.sticky-cta{display:flex}body{padding-bottom:4.5rem}}
+
+/* ============================================================
+   REVEAL ANIMATIONS
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:.08s}
+.reveal[data-d="2"]{transition-delay:.16s}
+.reveal[data-d="3"]{transition-delay:.24s}
+.reveal[data-d="4"]{transition-delay:.32s}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .tile:hover img{transform:none}
+}
+
+/* Bilingual visibility */
+[data-en]{display:none}
+html[lang="en"] [data-es]{display:none}
+html[lang="en"] [data-en]{display:revert}
+</style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="wordmark" aria-label="Elegant Nails Ibiza — inicio">
+      Elegant Nails
+      <small>Salón de uñas · Ibiza</small>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Principal">
+      <a href="#servicios" data-es>Servicios</a><a href="#servicios" data-en>Services</a>
+      <a href="#galeria" data-es>Galería</a><a href="#galeria" data-en>Gallery</a>
+      <a href="#nosotras" data-es>Nosotras</a><a href="#nosotras" data-en>About</a>
+      <a href="#contacto" data-es>Contacto</a><a href="#contacto" data-en>Contact</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button data-lang="es" class="active" aria-pressed="true">ES</button>
+        <span>/</span>
+        <button data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a href="#contacto" class="btn btn-primary" data-es>Reservar</a>
+      <a href="#contacto" class="btn btn-primary" data-en>Book</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow reveal" data-es>Nail Atelier · Eivissa</span>
+      <span class="eyebrow reveal" data-en>Nail Atelier · Eivissa</span>
+      <h1 class="serif reveal" data-d="1">
+        <span data-es>El arte de las manos<br>bien <em>cuidadas</em></span>
+        <span data-en>The art of beautifully<br>kept <em>hands</em></span>
+      </h1>
+      <p class="lede reveal" data-d="2" data-es>Un atelier de uñas en el corazón de Ibiza. Técnica vietnamita de alta precisión, materiales premium y un trato sereno. Cada detalle, hecho a mano.</p>
+      <p class="lede reveal" data-d="2" data-en>A nail atelier in the heart of Ibiza. High-precision Vietnamese technique, premium materials and a calm, attentive touch. Every detail, made by hand.</p>
+      <div class="hero-cta reveal" data-d="3">
+        <a href="#contacto" class="btn btn-primary"><span data-es>Reservar cita</span><span data-en>Book an appointment</span><span class="arrow">→</span></a>
+        <a href="#galeria" class="btn btn-ghost" data-es>Ver galería</a>
+        <a href="#galeria" class="btn btn-ghost" data-en>View gallery</a>
+      </div>
+      <p class="hero-trust reveal" data-d="4">
+        <span class="dot"></span>
+        <span data-es>Técnica vietnamita · desde el centro de Eivissa</span>
+        <span data-en>Vietnamese technique · from central Eivissa</span>
+      </p>
+    </div>
+    <div class="hero-visual reveal" data-d="2">
+      <div class="hero-img-main" data-parallax="0.06">
+        <!-- FOTO REAL: macro de una uña impecable / manicura terminada del salón -->
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=1200&auto=format&fit=crop" alt="Manicura de gel terminada con acabado impecable">
+      </div>
+      <div class="hero-tag">
+        <span class="star">★</span><b>4,9</b>
+        <span data-es>· cientas de reseñas</span><span data-en>· hundreds of reviews</span>
+      </div>
+      <div class="hero-swatch">
+        <span data-es>nails<br>Việt&nbsp;Nam</span>
+        <span data-en>nails<br>Việt&nbsp;Nam</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TRUST STRIP ==================== -->
+<section class="trust" aria-label="Confianza">
+  <div class="wrap trust-inner">
+    <div class="trust-item reveal">
+      <span class="big"><span class="star">★</span> 4,9</span>
+      <span class="small" data-es>Valoración media</span><span class="small" data-en>Average rating</span>
+    </div>
+    <div class="trust-sep" aria-hidden="true"></div>
+    <div class="trust-item reveal" data-d="1">
+      <span class="big">+8</span>
+      <span class="small" data-es>Años de experiencia</span><span class="small" data-en>Years of craft</span>
+    </div>
+    <div class="trust-sep" aria-hidden="true"></div>
+    <div class="trust-item reveal" data-d="2">
+      <span class="big" data-es>Cientas</span><span class="big" data-en>Hundreds</span>
+      <span class="small" data-es>De clientas felices</span><span class="small" data-en>Of happy clients</span>
+    </div>
+    <div class="trust-sep" aria-hidden="true"></div>
+    <div class="trust-item reveal" data-d="3">
+      <span class="big serif" style="font-style:italic">nails Việt Nam</span>
+      <span class="small" data-es>Técnica de precisión</span><span class="small" data-en>Precision technique</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SERVICES ==================== -->
+<section class="section services" id="servicios">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-es>La colección</span><span class="eyebrow" data-en>The collection</span>
+      <h2 class="serif" data-es>Servicios pensados<br>como una experiencia</h2>
+      <h2 class="serif" data-en>Services crafted<br>as an experience</h2>
+      <p data-es>No un tarifario, sino un repertorio. Desde la manicura rusa más pulida hasta el nail art a medida. Precios «desde», siempre con materiales premium.</p>
+      <p data-en>Not a price list, but a repertoire — from the most polished Russian manicure to bespoke nail art. Prices «from», always with premium materials.</p>
+    </div>
+
+    <div class="svc-list">
+      <article class="svc reveal">
+        <span class="svc-num">01</span>
+        <div class="svc-main">
+          <h3 data-es>Manicura</h3><h3 data-en>Manicure</h3>
+          <p data-es>Gel, manicura rusa y dip powder. Cutícula perfecta, acabado espejo y una durabilidad que se nota semana tras semana.</p>
+          <p data-en>Gel, Russian manicure and dip powder. Flawless cuticle, mirror finish and a durability you feel week after week.</p>
+        </div>
+        <div class="svc-tags">Gel · Rusa<br>Dip powder</div>
+        <div class="svc-price">29&nbsp;€<small data-es>desde</small><small data-en>from</small></div>
+      </article>
+
+      <article class="svc reveal">
+        <span class="svc-num">02</span>
+        <div class="svc-main">
+          <h3 data-es>Pedicura &amp; Spa</h3><h3 data-en>Pedicure &amp; Spa</h3>
+          <p data-es>Un ritual para los pies: exfoliación, hidratación profunda y color impecable. La pausa mediterránea que merecías.</p>
+          <p data-en>A ritual for the feet: exfoliation, deep hydration and impeccable colour. The Mediterranean pause you deserve.</p>
+        </div>
+        <div class="svc-tags" data-es>Spa · Gel<br>Hidratación</div>
+        <div class="svc-tags" data-en>Spa · Gel<br>Hydration</div>
+        <div class="svc-price">35&nbsp;€<small data-es>desde</small><small data-en>from</small></div>
+      </article>
+
+      <article class="svc reveal">
+        <span class="svc-num">03</span>
+        <div class="svc-main">
+          <h3 data-es>Nail Art a medida</h3><h3 data-en>Bespoke Nail Art</h3>
+          <p data-es>Uñas acrílicas, extensiones de gel y decoración diseñada contigo. Del minimalismo editorial al detalle joya.</p>
+          <p data-en>Acrylics, gel extensions and decoration designed with you — from editorial minimalism to jewel-like detail.</p>
+        </div>
+        <div class="svc-tags" data-es>Acrílico · Gel<br>Diseño</div>
+        <div class="svc-tags" data-en>Acrylic · Gel<br>Design</div>
+        <div class="svc-price">45&nbsp;€<small data-es>desde</small><small data-en>from</small></div>
+      </article>
+
+      <article class="svc reveal">
+        <span class="svc-num">04</span>
+        <div class="svc-main">
+          <h3 data-es>Express &amp; Para él</h3><h3 data-en>Express &amp; For him</h3>
+          <p data-es>Mani+Pedi Express para los que van con el tiempo justo, y cuidado masculino sin artificios. Impecable, siempre.</p>
+          <p data-en>Express Mani+Pedi for those on the clock, and understated men's grooming. Impeccable, always.</p>
+        </div>
+        <div class="svc-tags" data-es>Express<br>Hombre</div>
+        <div class="svc-tags" data-en>Express<br>Men</div>
+        <div class="svc-price">29,90&nbsp;€<small data-es>desde</small><small data-en>from</small></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== GALLERY ==================== -->
+<section class="section gallery" id="galeria">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-es>Lookbook</span><span class="eyebrow" data-en>Lookbook</span>
+      <h2 class="serif" data-es>Un portfolio, no un feed</h2>
+      <h2 class="serif" data-en>A portfolio, not a feed</h2>
+      <p data-es>Cada trabajo, fotografiado como una pieza de joyería. Desliza y descubre el detalle.</p>
+      <p data-en>Every piece photographed like fine jewellery. Scroll and discover the detail.</p>
+    </div>
+    <div class="mosaic">
+      <!-- FOTOS REALES DEL SALÓN — sustituir por macros de trabajos propios -->
+      <figure class="tile t1 reveal" data-cap="Manicura rusa · nude"><img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=1000&auto=format&fit=crop" alt="Manicura rusa en tono nude"></figure>
+      <figure class="tile t2 reveal" data-d="1" data-cap="Nail art · líneas de oro"><img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?q=80&w=900&auto=format&fit=crop" alt="Nail art con detalles dorados"></figure>
+      <figure class="tile t3 reveal" data-d="2" data-cap="Gel · terracota"><img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=700&auto=format&fit=crop" alt="Uñas de gel en tono terracota"></figure>
+      <figure class="tile t4 reveal" data-d="1" data-cap="Acrílicas · almendra"><img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?q=80&w=900&auto=format&fit=crop" alt="Uñas acrílicas forma almendra"></figure>
+      <figure class="tile t5 reveal" data-d="2" data-cap="French · reinventado"><img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?q=80&w=700&auto=format&fit=crop" alt="Manicura francesa reinventada"></figure>
+      <figure class="tile t6 reveal" data-d="3" data-cap="Pedicura spa"><img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?q=80&w=1000&auto=format&fit=crop" alt="Pedicura spa con acabado impecable"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DIFFERENCE ==================== -->
+<section class="section" id="nosotras">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-es>La diferencia</span><span class="eyebrow" data-en>The difference</span>
+      <h2 class="serif" data-es>Por qué se nota<br>que estás en Elegant Nails</h2>
+      <h2 class="serif" data-en>Why being at Elegant Nails<br>simply feels different</h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal">
+        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M24 4l14 6v10c0 11-6 18-14 24C16 38 10 31 10 20V10z"/><path d="M18 24l4 4 8-9"/>
+        </svg>
+        <h3 data-es>Higiene y esterilización</h3><h3 data-en>Hygiene &amp; sterilisation</h3>
+        <p data-es>Instrumental esterilizado y material de un solo uso. Tu seguridad no es un extra: es el punto de partida.</p>
+        <p data-en>Sterilised tools and single-use materials. Your safety isn't an add-on — it's the starting point.</p>
+      </div>
+      <div class="pillar reveal" data-d="1">
+        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 34L34 14M30 10l8 8M8 40l4-12 24-24 8 8-24 24z"/>
+        </svg>
+        <h3 data-es>Técnica y materiales premium</h3><h3 data-en>Premium technique &amp; materials</h3>
+        <p data-es>Escuela vietnamita de alta precisión y productos de gama alta. Un acabado que dura y se ve impecable.</p>
+        <p data-en>High-precision Vietnamese school and top-tier products. A finish that lasts and looks flawless.</p>
+      </div>
+      <div class="pillar reveal" data-d="2">
+        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M24 42s-14-8.5-14-19a8 8 0 0114-5 8 8 0 0114 5c0 10.5-14 19-14 19z"/>
+        </svg>
+        <h3 data-es>Trato cercano</h3><h3 data-en>A warm welcome</h3>
+        <p data-es>Escuchamos, aconsejamos y cuidamos. Sales con las uñas perfectas y con ganas de volver.</p>
+        <p data-en>We listen, advise and care. You leave with perfect nails — and already looking forward to your next visit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PROMO ==================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="promo reveal">
+      <div class="promo-inner">
+        <div class="promo-card">
+          <span class="eyebrow" data-es>Nuestra invitación</span><span class="eyebrow" data-en>Our invitation</span>
+          <h3 class="serif" data-es>Lunes,<br><em>-20%</em></h3>
+          <h3 class="serif" data-en>Mondays,<br><em>-20%</em></h3>
+          <p data-es>Empieza la semana cuidándote. Cada lunes, un 20% de descuento en manicura y pedicura.</p>
+          <p data-en>Start the week caring for yourself. Every Monday, 20% off manicure and pedicure.</p>
+          <a href="#contacto" class="btn btn-light"><span data-es>Reservar el lunes</span><span data-en>Book a Monday</span><span class="arrow">→</span></a>
+        </div>
+        <div class="promo-card">
+          <span class="eyebrow" data-es>Sin prisas, impecable</span><span class="eyebrow" data-en>Unhurried, impeccable</span>
+          <h3 class="serif" data-es>Mani+Pedi<br><em>29,90&nbsp;€</em></h3>
+          <h3 class="serif" data-en>Mani+Pedi<br><em>29,90&nbsp;€</em></h3>
+          <p data-es>El dúo Express: manos y pies renovados en una sola visita, con el acabado de siempre.</p>
+          <p data-en>The Express duo: hands and feet renewed in a single visit, with the same signature finish.</p>
+          <a href="#contacto" class="btn btn-light"><span data-es>Quiero el Express</span><span data-en>I want the Express</span><span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== REVIEWS ==================== -->
+<section class="section reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-es>En sus palabras</span><span class="eyebrow" data-en>In their words</span>
+      <h2 class="serif" data-es>Clientas que vuelven</h2>
+      <h2 class="serif" data-en>Clients who return</h2>
+    </div>
+    <div class="review-grid">
+      <div class="review reveal">
+        <span class="quote" aria-hidden="true">“</span>
+        <blockquote data-es>Las mejores uñas que me han hecho en Ibiza. Precisión, limpieza y un trato encantador. No voy a ningún otro sitio.</blockquote>
+        <blockquote data-en>The best nails I've had in Ibiza. Precision, cleanliness and a lovely welcome. I won't go anywhere else.</blockquote>
+        <p class="by"><b>Marta G.</b> <span class="stars">★★★★★</span></p>
+      </div>
+      <div class="review reveal" data-d="1">
+        <span class="quote" aria-hidden="true">“</span>
+        <blockquote data-es>La manicura rusa dura semanas perfecta. Se nota la técnica y el mimo en cada detalle. Un lujo asequible.</blockquote>
+        <blockquote data-en>The Russian manicure stays perfect for weeks. You can feel the technique and care in every detail. Affordable luxury.</blockquote>
+        <p class="by"><b>Chloé D.</b> <span class="stars">★★★★★</span></p>
+      </div>
+      <div class="review reveal" data-d="2">
+        <span class="quote" aria-hidden="true">“</span>
+        <blockquote data-es>Ambiente sereno, higiene impecable y un nail art precioso. Salgo siempre feliz y con ganas de volver.</blockquote>
+        <blockquote data-en>Calm atmosphere, impeccable hygiene and gorgeous nail art. I always leave happy and eager to return.</blockquote>
+        <p class="by"><b>Sofia R.</b> <span class="stars">★★★★★</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section class="section contact" id="contacto">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <div class="section-head">
+          <span class="eyebrow reveal" data-es>Reserva &amp; contacto</span><span class="eyebrow reveal" data-en>Book &amp; contact</span>
+          <h2 class="serif reveal" data-es>Reserva tu cita<br>en un solo paso</h2>
+          <h2 class="serif reveal" data-en>Book your visit<br>in a single step</h2>
+          <p class="reveal" data-es>Escríbenos por WhatsApp o llámanos. Te confirmamos en minutos.</p>
+          <p class="reveal" data-en>Message us on WhatsApp or call. We confirm within minutes.</p>
+        </div>
+        <div class="info-list reveal">
+          <div class="info-row">
+            <span class="label" data-es>Dónde</span><span class="label" data-en>Where</span>
+            <span class="val"><a href="https://maps.google.com/?q=Carrer+del+Bisbe+Abad+y+Lasierra+25+Eivissa" target="_blank" rel="noopener">Carrer del Bisbe Abad y Lasierra, 25<br>07800 Eivissa, Ibiza</a></span>
+          </div>
+          <div class="info-row">
+            <span class="label" data-es>Horario</span><span class="label" data-en>Hours</span>
+            <span class="val"><span data-es>Lun–Sáb · 10:00–21:00<br>Domingo cerrado</span><span data-en>Mon–Sat · 10:00–21:00<br>Sunday closed</span></span>
+          </div>
+          <div class="info-row">
+            <span class="label" data-es>Teléfono</span><span class="label" data-en>Phone</span>
+            <span class="val"><a href="tel:+34629734693">+34 629 73 46 93</a></span>
+          </div>
+        </div>
+        <div class="contact-cta">
+          <a href="https://wa.me/34629734693" target="_blank" rel="noopener" class="btn wa">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1s-.8 1-.9 1.2c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 00-8.6 15l-1.3 4.8L7 20.5A10 10 0 1012 2z"/></svg>
+            WhatsApp
+          </a>
+          <a href="tel:+34629734693" class="btn btn-light" style="background:var(--nude);color:var(--ink)"><span data-es>Llamar</span><span data-en>Call</span></a>
+        </div>
+        <div class="socials reveal">
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="map reveal" data-d="1">
+        <iframe title="Mapa Elegant Nails Ibiza" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Carrer%20del%20Bisbe%20Abad%20y%20Lasierra%2025%2C%2007800%20Eivissa&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <a href="#top" class="wordmark">Elegant Nails<small>Salón de uñas · Ibiza</small></a>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4 data-es>Salón</h4><h4 data-en>Salon</h4>
+          <p>Carrer del Bisbe Abad y Lasierra, 25</p>
+          <p>07800 Eivissa, Ibiza</p>
+          <a href="tel:+34629734693">+34 629 73 46 93</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-es>Horario</h4><h4 data-en>Hours</h4>
+          <p data-es>Lun–Sáb · 10:00–21:00</p><p data-en>Mon–Sat · 10:00–21:00</p>
+          <p data-es>Domingo cerrado</p><p data-en>Sunday closed</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-es>Síguenos</h4><h4 data-en>Follow</h4>
+          <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://wa.me/34629734693" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Elegant Nails Ibiza · nails Việt Nam</span>
+      <span data-es>Hecho con precisión en Eivissa</span><span data-en>Made with precision in Eivissa</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== STICKY MOBILE CTA ==================== -->
+<div class="sticky-cta">
+  <a href="https://wa.me/34629734693" target="_blank" rel="noopener" class="btn wa">WhatsApp</a>
+  <a href="#contacto" class="btn btn-primary"><span data-es>Reservar</span><span data-en>Book</span></a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Year */
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* Nav scrolled state */
+  var nav = document.getElementById("nav");
+  var onScroll = function(){ nav.classList.toggle("scrolled", window.scrollY > 20); };
+  onScroll();
+  window.addEventListener("scroll", onScroll, {passive:true});
+
+  /* Mobile menu */
+  var toggle = document.getElementById("navToggle");
+  var links = document.getElementById("navLinks");
+  toggle.addEventListener("click", function(){
+    var open = links.classList.toggle("open");
+    toggle.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open);
+    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  });
+  links.addEventListener("click", function(e){
+    if(e.target.tagName === "A"){
+      links.classList.remove("open");
+      toggle.classList.remove("open");
+      toggle.setAttribute("aria-expanded", false);
+    }
+  });
+
+  /* Language toggle */
+  var langBtns = document.querySelectorAll(".lang button");
+  function setLang(lang){
+    document.documentElement.lang = lang;
+    langBtns.forEach(function(b){
+      var active = b.dataset.lang === lang;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", active);
+    });
+  }
+  langBtns.forEach(function(b){
+    b.addEventListener("click", function(){ setLang(b.dataset.lang); });
+  });
+
+  /* Reveal on scroll */
+  var revealEls = document.querySelectorAll(".reveal");
+  if(reduce || !("IntersectionObserver" in window)){
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold:0.14, rootMargin:"0px 0px -8% 0px"});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* Subtle parallax on hero image */
+  if(!reduce){
+    var px = document.querySelectorAll("[data-parallax]");
+    var ticking = false;
+    window.addEventListener("scroll", function(){
+      if(ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){
+        var y = window.scrollY;
+        px.forEach(function(el){
+          var speed = parseFloat(el.dataset.parallax) || 0.05;
+          el.style.transform = "translateY(" + (y * speed) + "px)";
+        });
+        ticking = false;
+      });
+    }, {passive:true});
+  }
+})();
+</script>
+</body>
+</html>
